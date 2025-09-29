@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2025-09-29T06-18-19.739040",
+    "text": "malware on 2025-09-24: i got scammed by mani",
+    "verdict": "safe",
+    "score": 0.0,
+    "reasons": [
+      "No suspicious patterns detected"
+    ],
+    "ai_reason": null,
+    "meta": {
+      "contact": "8952148523"
+    },
+    "created": "2025-09-29T06:18:19.740580"
+  },
+  {
+    "id": "2025-09-28T10-39-18.235550",
+    "text": "http://127.0.0.1:800",
+    "verdict": "safe",
+    "score": 0.0,
+    "reasons": [
+      "Not using HTTPS",
+      "No reasoning generated (Exception: HTTPSConnectionPool(host='api-inference.huggingface.co', port=443): Max retries exceeded with url: /models/mistralai/Mistral-7B-Instruct (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000002C12557EAD0>, 'Connection to api-inference.huggingface.co timed out. (connect timeout=10)')))"
+    ],
+    "meta": {
+      "source": "web_mvp"
+    },
+    "created": "2025-09-28T10:39:18.237258"
+  },
+  {
+    "id": "2025-09-27T13-57-39.268709",
+    "text": "http://127.0.0.1:800",
+    "verdict": "suspicious",
+    "score": 0.544448752439146,
+    "reasons": [
+      "contains_url",
+      "ml_score=0.544"
+    ],
+    "meta": {
+      "source": "web_mvp"
+    },
+    "created": "2025-09-27T13:57:39.270188"
+  }
+]

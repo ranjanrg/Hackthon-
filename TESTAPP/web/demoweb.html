@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ScamShield — SafeBrowse</title>
+  <link rel="stylesheet" href="demoweb.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img id="logo" src="logo.svg" alt="ScamShield" onerror="this.style.display='none'"/>
+        <div class="brand-text">
+          <div class="brand-name">ScamShield</div>
+          <div class="brand-sub">Cyber Scam Awareness</div>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a class="nav-link active" data-section="dashboard">🏠 Dashboard</a>
+        <a class="nav-link" data-section="phishing">🕵️ Phishing Detector</a>
+        <a class="nav-link" data-section="fraud">📝 Fraud Reporting</a>
+        <a class="nav-link" data-section="alerts">🚨 Scam Alerts</a>
+        <a class="nav-link" data-section="education">📖 Educational Resources</a>
+        <a class="nav-link" data-section="reports">📂 Reported Spam</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="lang-badge" title="Language">
+          <img src="" alt="" style="display:none" />
+          <select id="langSelect" aria-label="Language selector">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </div>
+        <small class="version">Demo • Hackathon</small>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="page" id="dashboard" data-section>
+        <header class="page-header">
+          <h1 data-i18n="welcome">Welcome to ScamShield</h1>
+          <p class="muted" data-i18n="subtitle">Your shield against phishing, fraud and cybercrime.</p>
+        </header>
+
+        <div class="grid cards">
+          <article class="card">
+            <h3>Phishing Detector</h3>
+            <p>Analyze messages, links and emails with our ML + AI assistant.</p>
+            <div class="card-actions">
+              <button class="primary" onclick="showSection('phishing')">Analyze Content</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Fraud Reporting</h3>
+            <p>Report scams fast — help protect others in your community.</p>
+            <div class="card-actions">
+              <button class="primary" onclick="showSection('fraud')">Report Fraud</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Scam Alerts</h3>
+            <p>Live-style feed of recent scams and warnings.</p>
+            <div class="card-actions">
+              <button class="primary" onclick="showSection('alerts')">View Alerts</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Awareness Hub</h3>
+            <p>Read articles and guides to stay safe online.</p>
+            <div class="card-actions">
+              <button class="primary" onclick="showSection('education')">Read Articles</button>
+            </div>
+          </article>
+        </div>
+
+        <section class="latest-news">
+          <h2>Latest Scam News</h2>
+          <ul id="newsList" class="news-list">
+            <!-- filled by JS -->
+          </ul>
+        </section>
+      </section>
+
+      <!-- PHISHING DETECTOR -->
+      <section class="page" id="phishing" data-section style="display:none;">
+        <div class="detector-grid">
+          <div class="detector-left">
+            <h2 data-i18n="detector_title">AI Phishing Analysis</h2>
+            <p class="muted">Paste a suspicious SMS, email, or URL below and click Analyze.</p>
+
+            <textarea id="phishingInput" rows="6" placeholder="Paste message or URL here..."></textarea>
+
+            <div class="controls">
+              <button id="scanButton" class="primary">🔎 Scan</button>
+              <button id="openButton" class="ghost" title="Open link" style="display:none">🌐</button>
+              <button id="reportQuick" class="danger ghost">Report</button>
+            </div>
+
+            <div id="scanReport" class="scan-report" style="display:none;">
+              <div id="scanHeader" class="scan-header">
+                <div id="scanVerdict" class="verdict-pill">VERDICT</div>
+                <div id="scanScore" class="score">0.000</div>
+              </div>
+              <div class="scan-body">
+                <h4>SCAN REPORT</h4>
+                <ul id="scanReasons" class="reason-list"></ul>
+                <div id="aiReasonBlock" style="display:none"><strong>AI explanation:</strong>
+                  <p id="aiReason" class="ai-text"></p>
+                </div>
+                <div id="scanFooter" class="scan-footer">
+                  <div id="riskNote" class="risk-note" style="display:none"></div>
+                  <button id="openButtonInside" class="open-inline" style="display:none">🌐 Open link</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="detector-right">
+            <div id="howItWorks" class="how-box">
+              <h3>💡 How it Works</h3>
+              <ol>
+                <li>📄 <strong>Paste Your Content:</strong> Copy the text from a suspicious email, SMS or website.</li>
+                <li>☢️ <strong>Analyze for Threats:</strong> ML + AI check for patterns like lookalike domains, tokens, and obfuscation.</li>
+                <li>👤 <strong>Get a Verdict:</strong> Clear summary and recommended action (block / safe / report).</li>
+              </ol>
+            </div>
+            <div class="small-cards">
+              <div class="small-card"><strong>Tip:</strong> If a message asks for OTP or password — it's likely a scam.</div>
+              <div class="small-card"><strong>Tip:</strong> Don’t open unknown links on mobile if not sure.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FRAUD REPORTING -->
+      <section class="page" id="fraud" data-section style="display:none;">
+        <h2>Report Fraud</h2>
+        <form id="fraudForm" class="fraud-form">
+          <div class="row">
+            <label>Date of Incident</label>
+            <input type="date" id="fraudDate" required/>
+          </div>
+          <div class="row">
+            <label>Type of Fraud</label>
+            <select id="fraudType" required>
+              <option value="phishing">Phishing</option>
+              <option value="identity theft">Identity Theft</option>
+              <option value="malware">Malware</option>
+              <option value="investment scam">Investment Scam</option>
+              <option value="online shopping scam">Online Shopping Scam</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Details</label>
+            <textarea id="fraudDetails" rows="5" required></textarea>
+          </div>
+          <div class="row">
+            <label>Perpetrator Contact Info (optional)</label>
+            <input id="fraudContact" placeholder="Email or phone"/>
+          </div>
+          <div class="row actions">
+            <button type="submit" class="primary">Submit Report</button>
+            <div id="fraudMessage" class="muted"></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCAM ALERTS (cards, not table) -->
+      <section class="page" id="alerts" data-section style="display:none;">
+        <h2>Latest Scam Alerts</h2>
+        <div id="alertsList" class="alerts-grid">
+          <!-- created by JS -->
+        </div>
+      </section>
+
+      <!-- EDUCATIONAL RESOURCES -->
+      <section class="page" id="education" data-section style="display:none;">
+        <h2>Educational Articles</h2>
+        <div id="educationCards" class="cards-grid">
+          <!-- JS fills cards -->
+        </div>
+
+        <div id="articleView" class="article-view" style="display:none;">
+          <button class="ghost" id="backToArticles">← Back</button>
+          <div id="articleContent" class="article-content"></div>
+        </div>
+      </section>
+
+      <!-- REPORTED SPAM -->
+      <section class="page" id="reports" data-section style="display:none;">
+        <h2>Reported / Spam</h2>
+        <pre id="reportsBox" class="reports-box">No reports yet.</pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- Top-half overlay for SUSPICIOUS / SAFE (glass morph + blinking) -->
+  <div id="suspiciousOverlay" aria-hidden="true">
+    <div id="overlayHalf" class="overlay-half">
+      <div id="overlayText" class="overlay-text">SUSPICIOUS</div>
+    </div>
+  </div>
+
+  <script src="demoweb.js"></script>
+</body>
+</html>

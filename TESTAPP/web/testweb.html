@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeBrowse - Cyber Safety</title>
+  <link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+  <!-- Navbar with Logo -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <img src="logo.png" alt="SafeBrowse Logo" class="logo">
+      <h1>SafeBrowse</h1>
+    </div>
+    <div class="menu">
+      <a href="#scan">Scan</a>
+      <a href="#reports">Reports</a>
+      <a href="#education">Awareness</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Protect Yourself from Phishing & Fraud</h2>
+    <p>Scan URLs or messages, report suspicious content, and learn cyber safety tips.</p>
+    <a href="#scan" class="hero-btn">Start Scanning</a>
+  </section>
+
+  <!-- Scan Section -->
+  <section id="scan" class="section">
+    <h2>Scan URL / SMS</h2>
+    <div class="scan-container">
+      <input type="text" id="scan-input" placeholder="Enter URL or SMS here...">
+      <select id="lang-select">
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+      </select>
+      <button id="scan-btn">Scan Now</button>
+    </div>
+    <div id="scan-result" class="result"></div>
+  </section>
+
+  <!-- Reports Section -->
+  <section id="reports" class="section">
+    <h2>Recent Reports</h2>
+    <div id="reports-table" class="reports-table"></div>
+  </section>
+
+  <!-- Educational Section -->
+  <section id="education" class="section">
+    <h2>Cyber Awareness Tips</h2>
+    <div class="education-cards">
+      <div class="card">
+        <h3>Phishing Emails</h3>
+        <p>Verify the sender and never click unknown links.</p>
+      </div>
+      <div class="card">
+        <h3>Suspicious Links</h3>
+        <p>Check HTTPS and avoid URLs with unusual characters.</p>
+      </div>
+      <div class="card">
+        <h3>Report Fraud</h3>
+        <p>Immediately report suspicious content via SafeBrowse.</p>
+      </div>
+      <div class="card">
+        <h3>Use Strong Passwords</h3>
+        <p>Always use complex passwords and enable 2FA when possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>SafeBrowse &copy; 2025 | Stay Safe Online</p>
+  </footer>
+
+  <script src="web.js"></script>
+</body>
+</html>
